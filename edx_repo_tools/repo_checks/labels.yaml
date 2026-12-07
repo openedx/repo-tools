@@ -142,6 +142,10 @@
   color: "4a03fc" # blue-purple
   description: "Relates to improving latency/throughput or reducing resource usage"
 
+- name: "multithreading"
+  color: "1f9fbf" # medium cyan
+  description: "Relates to thread safety and running with multiple request threads per process"
+
 
 ### LABELS INDICATING THE SCOPE OR FUNCTION OF THE ISSUE.
 ### AT MOST ONE OF THESE SHOULD BE USED AT A TIME.
