@@ -23,10 +23,9 @@ install:			## install everything to run the tools
 sync:				## sync dependencies from uv.lock file
 	uv sync --all-extras --dev
 
-sync-constraints:		## download and sync common_constraints.txt to pyproject.toml
-	uv run python sync_constraints.py
+sync-constraints:		## write edx-lint's common constraints to pyproject.toml
+	uv run --with 'edx-lint>=6.2' edx_lint write_uv_constraints pyproject.toml
 
-upgrade: export CUSTOM_COMPILE_COMMAND=make upgrade
 upgrade: sync-constraints	## update the uv.lock file with the latest packages (syncs constraints first)
 	uv lock --upgrade
 

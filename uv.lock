@@ -731,7 +731,7 @@ provides-extras = ["audit-gh-users", "conventional-commits", "find-dependencies"
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "edx-lint" },
+    { name = "edx-lint", specifier = ">=6.2" },
     { name = "httpx2" },
     { name = "pytest" },
     { name = "pytest-mock" },

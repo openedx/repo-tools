@@ -70,11 +70,8 @@ uv sync --all-extras --dev
 ### Constraint Management
 
 ```bash
-# Sync common constraints from edx-lint (recommended before upgrading)
+# Write edx-lint's common constraints to pyproject.toml
 make sync-constraints
-
-# Or run the script directly
-uv run python sync_constraints.py
 
 # Full upgrade workflow (syncs constraints then updates lock file)
 make upgrade
@@ -210,6 +207,6 @@ uv sync --all-extras --dev
 uv run pytest
 
 # 5. Commit changes
-git add pyproject.toml uv.lock requirements/common_constraints.txt
+git add pyproject.toml uv.lock
 git commit -m "Update constraints and dependencies"
 ```

@@ -88,32 +88,23 @@ To update all dependencies to their latest compatible versions::
     make upgrade
 
 This command will:
-1. Sync common constraints from edx-lint repository
+
+1. Write the organization-wide constraints from edx-lint into the
+   ``constraint-dependencies`` list under ``[tool.uv]`` in pyproject.toml
 2. Update the ``uv.lock`` file with the latest versions
-
-Or you can run the steps manually::
-
-    make sync-constraints  # Sync organization-wide constraints
-    uv lock --upgrade      # Update lock file
 
 Managing Constraints
 ====================
 
-This repository uses organization-wide constraints from the edx-lint repository
-to ensure consistency across all Open edX projects. These constraints (like
-``Django<6.0``) are automatically downloaded and applied.
+This repository uses the organization-wide constraints that ship with edx-lint
+(like ``Django<6.0``) so that it stays consistent with other Open edX projects.
+``make upgrade`` runs ``edx_lint write_uv_constraints`` to copy them into
+pyproject.toml.
 
-To manually sync constraints::
-
-    make sync-constraints
-
-Or directly::
-
-    uv run python sync_constraints.py
-
-**Important**: Do not manually edit the ``[tool.uv.constraint-dependencies]``
-section in pyproject.toml. Use the ``sync_constraints.py`` script to update
-constraints, which preserves local constraints while updating common ones.
+Do not edit the ``constraint-dependencies`` list under ``[tool.uv]`` by hand; it
+is overwritten on every ``make upgrade``.  To add a constraint that only this
+repository needs, add it to ``uv_constraints`` under ``[tool.edx_lint]`` in
+pyproject.toml and run ``make upgrade``.
 
 Active Tools
 ============
