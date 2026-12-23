@@ -136,6 +136,9 @@ include = ["edx_repo_tools*"]
 "edx_repo_tools.gitgraft" = ["gitgraft_modulestore", "gitgraft_platform_core"]
 "*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg", "*.sh"]
 
+[tool.semantic_release]
+build_command = "python -m pip install --upgrade build && SETUPTOOLS_SCM_PRETEND_VERSION=$NEW_VERSION python -m build"
+
 [dependency-groups]
 test = [
     # ghapi's HTTP client; tests/test_audit_users.py mocks it directly.
