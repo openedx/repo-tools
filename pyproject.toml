@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=61.0", "setuptools-scm>8.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -122,8 +122,10 @@ tag_release_v2 = "edx_repo_tools.release.tag_release_v2:main"
 zip-safe = false
 include-package-data = true
 
-[tool.setuptools.dynamic]
-version = {attr = "edx_repo_tools.__version__"}
+[tool.setuptools_scm]
+version_scheme = "only-version"
+local_scheme = "no-local-version"
+fallback_version = "0.0.0"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -131,7 +133,8 @@ include = ["edx_repo_tools*"]
 
 [tool.setuptools.package-data]
 "edx_repo_tools.repo_checks" = ["labels.yaml"]
-"*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg"]
+"edx_repo_tools.gitgraft" = ["gitgraft_modulestore", "gitgraft_platform_core"]
+"*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg", "*.sh"]
 
 [dependency-groups]
 dev = [
