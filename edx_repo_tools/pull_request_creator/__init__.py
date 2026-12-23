@@ -390,7 +390,9 @@ class GitHubHelper:  # pylint: disable=missing-class-docstring
         tagged_users = [user.login for user in tagged_for_review[0]]
         if not (
             requested_users is GithubObject.NotSet
-            or set(requested_users) <= set(tagged_users)
+            # GitHub usernames are case-insensitive.
+            or {user.lower() for user in requested_users}
+            <= {user.lower() for user in tagged_users}
         ):
             logger.info(
                 "User taggging failure: Requested %s, actually tagged %s",
