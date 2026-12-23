@@ -50,14 +50,17 @@ To work on these tools:
 
     make test
 
+   ``make test`` and ``make lint`` run tox, which ``make sync`` installs into
+   ``.venv``.  Activate it first with ``source .venv/bin/activate``.
+
 4. Older tools were Python files run from the root of the repo.  Now we are
    being more disciplined and putting code into importable modules with entry
    points in pyproject.toml.
 
-5. Simple tools can go into an existing subdirectory of edx_repo_tools.  Follow
+5. Simple tools can go into an existing subdirectory of src/edx_repo_tools.  Follow
    the structure of existing tools you find here.  More complex tools, or ones
    that need unusual third-party requirements, should go into a new
-   subdirectory of edx_repo_tools.
+   subdirectory of src/edx_repo_tools.
 
 6. Add a new entry point in pyproject.toml under ``[project.scripts]`` for your command:
 
@@ -88,32 +91,23 @@ To update all dependencies to their latest compatible versions::
     make upgrade
 
 This command will:
-1. Sync common constraints from edx-lint repository
+
+1. Write the organization-wide constraints from edx-lint into the
+   ``constraint-dependencies`` list under ``[tool.uv]`` in pyproject.toml
 2. Update the ``uv.lock`` file with the latest versions
-
-Or you can run the steps manually::
-
-    make sync-constraints  # Sync organization-wide constraints
-    uv lock --upgrade      # Update lock file
 
 Managing Constraints
 ====================
 
-This repository uses organization-wide constraints from the edx-lint repository
-to ensure consistency across all Open edX projects. These constraints (like
-``Django<6.0``) are automatically downloaded and applied.
+This repository uses the organization-wide constraints that ship with edx-lint
+(like ``Django<6.0``) so that it stays consistent with other Open edX projects.
+``make upgrade`` runs ``edx_lint write_uv_constraints`` to copy them into
+pyproject.toml.
 
-To manually sync constraints::
-
-    make sync-constraints
-
-Or directly::
-
-    uv run python sync_constraints.py
-
-**Important**: Do not manually edit the ``[tool.uv.constraint-dependencies]``
-section in pyproject.toml. Use the ``sync_constraints.py`` script to update
-constraints, which preserves local constraints while updating common ones.
+Do not edit the ``constraint-dependencies`` list under ``[tool.uv]`` by hand; it
+is overwritten on every ``make upgrade``.  To add a constraint that only this
+repository needs, add it to ``uv_constraints`` under ``[tool.edx_lint]`` in
+pyproject.toml and run ``make upgrade``.
 
 Active Tools
 ============
@@ -127,12 +121,12 @@ the last 10 workflow runs, when requirements PRs were last merged, and release
 information. This helps identify repositories where the upgrade workflow may be
 failing or stalled.
 
-See the `check_requirements_failures README <edx_repo_tools/check_requirements_failures/README.rst>`_ in its subfolder.
+See the `check_requirements_failures README <src/edx_repo_tools/check_requirements_failures/README.rst>`_ in its subfolder.
 
 repo_checks
 -----------
 
-See the `repo_checks README <edx_repo_tools/repo_checks/README.rst>`_ in its subfolder.
+See the `repo_checks README <src/edx_repo_tools/repo_checks/README.rst>`_ in its subfolder.
 
 Older Tools
 ===========

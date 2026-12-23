@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=61.0", "setuptools-scm>8.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -122,37 +122,63 @@ tag_release_v2 = "edx_repo_tools.release.tag_release_v2:main"
 zip-safe = false
 include-package-data = true
 
-[tool.setuptools.dynamic]
-version = {attr = "edx_repo_tools.__version__"}
+[tool.setuptools_scm]
+version_scheme = "only-version"
+local_scheme = "no-local-version"
+fallback_version = "0.0.0"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["edx_repo_tools*"]
 
 [tool.setuptools.package-data]
 "edx_repo_tools.repo_checks" = ["labels.yaml"]
-"*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg"]
+"edx_repo_tools.gitgraft" = ["gitgraft_modulestore", "gitgraft_platform_core"]
+"*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg", "*.sh"]
+
+[tool.semantic_release]
+build_command = "python -m pip install --upgrade build && SETUPTOOLS_SCM_PRETEND_VERSION=$NEW_VERSION python -m build"
 
 [dependency-groups]
-dev = [
-    "edx-lint",
+test = [
     # ghapi's HTTP client; tests/test_audit_users.py mocks it directly.
     "httpx2",
     "pytest",
     "pytest-mock",
     "responses",
 ]
+quality = [
+    {include-group = "test"},
+    # `edx_lint write_uv_constraints`, used by `make upgrade`, was added in 6.2.0.
+    "edx-lint>=6.2",
+]
+build = ["build", "twine"]
+ci = ["tox", "tox-uv>=1"]
+dev = [
+    {include-group = "quality"},
+    {include-group = "build"},
+    {include-group = "ci"},
+]
+
+[tool.edx_lint]
+# Repo-specific uv constraints merged with edx-lint's global constraints.
+# Run `make upgrade` to regenerate the constraint-dependencies list below.
+uv_constraints = [
+    "greenlet>3.0.1",  # playwright and sqlalchemy requirements conflict for greenlet<=3.0.1
+]
 
 [tool.uv]
+#  DO NOT EDIT constraint-dependencies DIRECTLY.
+#  This list is managed by `edx_lint write_uv_constraints`
+#  and will be overwritten the next time `make upgrade` is run.
+#  - GLOBAL constraints: edit edx_lint/files/common_constraints.txt
+#  - REPO-SPECIFIC constraints: edit [tool.edx_lint].uv_constraints in this file
 constraint-dependencies = [
-    # Downloaded from edx-lint common_constraints.txt
-    # DO NOT EDIT - Use 'python sync_constraints.py' to update
     "Django<6.0",
     "elasticsearch<7.14.0",
     "social-auth-app-django<6.0.0",
     "social-auth-core<5.0.0",
-    "pip<=26.2.2  ",
+    "pip<=26.2.2",
     "mysqlclient!=2.3.1",
-    # Local constraint
-    "greenlet>3.0.1",  # playwright and sqlalchemy requirements conflict for greenlet<=3.0.1
+    "greenlet>3.0.1",
 ]

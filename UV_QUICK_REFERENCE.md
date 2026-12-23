@@ -28,7 +28,7 @@ uv run pytest
 uv run pytest tests/test_repo_checks.py
 
 # Run linting
-uv run pylint *.py edx_repo_tools tests
+uv run pylint *.py src/edx_repo_tools tests
 
 # Run any installed tool
 uv run repo_checks --help
@@ -70,11 +70,8 @@ uv sync --all-extras --dev
 ### Constraint Management
 
 ```bash
-# Sync common constraints from edx-lint (recommended before upgrading)
+# Write edx-lint's common constraints to pyproject.toml
 make sync-constraints
-
-# Or run the script directly
-uv run python sync_constraints.py
 
 # Full upgrade workflow (syncs constraints then updates lock file)
 make upgrade
@@ -96,9 +93,9 @@ dependencies = [
 Edit `pyproject.toml`:
 ```toml
 [dependency-groups]
-dev = [
+test = [
     "pytest",
-    "new-dev-tool",  # Add here
+    "new-test-tool",  # Add here
 ]
 ```
 
@@ -192,7 +189,7 @@ uv sync --all-extras --dev
 uv run pytest
 
 # 5. Run linting
-uv run pylint edx_repo_tools
+uv run pylint src/edx_repo_tools
 ```
 
 ### Syncing Constraints (Weekly/As Needed)
@@ -210,6 +207,6 @@ uv sync --all-extras --dev
 uv run pytest
 
 # 5. Commit changes
-git add pyproject.toml uv.lock requirements/common_constraints.txt
+git add pyproject.toml uv.lock
 git commit -m "Update constraints and dependencies"
 ```

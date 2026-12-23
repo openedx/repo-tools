@@ -4,31 +4,31 @@ on:
   push:
     branches: [master]
   pull_request:
+    branches: ['**']
+  workflow_call:
 
 jobs:
-  build:
+  tests:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest]
-        python-version:
-          - "3.12"
+        python-version: ['3.12']
+        toxenv: ['py312', 'build']
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: checkout repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Setup uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: true
+        python-version: ${{ matrix.python-version }}
 
-      - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
+    - name: Install CI dependencies
+      run: uv sync --group ci --locked
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-
-      - name: Install Dependencies
-        run: uv sync --all-extras --dev
-
-      - name: Run Tests
-        run: uv run pytest
+    - name: Run Tests
+      run: uv run --locked tox -e ${{ matrix.toxenv }}

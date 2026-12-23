@@ -590,7 +590,7 @@ class Workflows(Check):
             steps.append("No PR exists, creating a PR.")
             pr_body = textwrap.dedent(
                 """
-                This PR was created automatically by [the `repo_checks` tool](https://github.com/openedx/repo-tools/tree/master/edx_repo_tools/repo_checks).
+                This PR was created automatically by [the `repo_checks` tool](https://github.com/openedx/repo-tools/tree/master/src/edx_repo_tools/repo_checks).
                 """
             )
             if not dry_run:

@@ -18,9 +18,11 @@ htmlcov
 .oep2-workspace
 
 # Ourselves, installed
-edx_repo_tools.egg-info
+*.egg-info
 
 # PyCharm files
 .idea/
 
 build/
+dist/
+.tox/

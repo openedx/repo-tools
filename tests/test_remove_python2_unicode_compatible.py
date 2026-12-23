@@ -1,5 +1,5 @@
 """
-Tests for verifying the output of the script edx_repo_tools/codemods/django3/remove_python2_unicode_compatible.py
+Tests for verifying the output of the script src/edx_repo_tools/codemods/django3/remove_python2_unicode_compatible.py
 """
 import os
 from unittest import TestCase

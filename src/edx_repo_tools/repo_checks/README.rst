@@ -67,7 +67,7 @@ Contributing
 
 * Consider adding `to the test suite <../../tests/test_repo_checks.py>`_ even though it is currently sparse.
 
-* CI will run tests for you, but not linting, so ensure your changes don't break repo_checks' pylint: ``pylint edx_repo_tools/repo_checks``.
+* CI will run tests for you, but not linting, so ensure your changes don't break repo_checks' pylint: ``pylint src/edx_repo_tools/repo_checks``.
 
 * Dry-run the script and save the output (non-Axim engineers: you should be able to do this with a read-only GH access token).
 
