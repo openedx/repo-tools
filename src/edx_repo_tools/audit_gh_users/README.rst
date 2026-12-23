@@ -42,7 +42,7 @@ Contributing
 
 * Make changes on your branch.
 
-* CI will run tests for you, but not linting, so ensure your changes don't break pylint: ``pylint edx_repo_tools/audit_users``.
+* CI will run tests for you, but not linting, so ensure your changes don't break pylint: ``pylint src/edx_repo_tools/audit_gh_users``.
 
 * Ping `#ask-axim`__ on Slack for review.
 

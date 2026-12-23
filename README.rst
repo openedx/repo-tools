@@ -54,10 +54,10 @@ To work on these tools:
    being more disciplined and putting code into importable modules with entry
    points in pyproject.toml.
 
-5. Simple tools can go into an existing subdirectory of edx_repo_tools.  Follow
+5. Simple tools can go into an existing subdirectory of src/edx_repo_tools.  Follow
    the structure of existing tools you find here.  More complex tools, or ones
    that need unusual third-party requirements, should go into a new
-   subdirectory of edx_repo_tools.
+   subdirectory of src/edx_repo_tools.
 
 6. Add a new entry point in pyproject.toml under ``[project.scripts]`` for your command:
 
@@ -127,12 +127,12 @@ the last 10 workflow runs, when requirements PRs were last merged, and release
 information. This helps identify repositories where the upgrade workflow may be
 failing or stalled.
 
-See the `check_requirements_failures README <edx_repo_tools/check_requirements_failures/README.rst>`_ in its subfolder.
+See the `check_requirements_failures README <src/edx_repo_tools/check_requirements_failures/README.rst>`_ in its subfolder.
 
 repo_checks
 -----------
 
-See the `repo_checks README <edx_repo_tools/repo_checks/README.rst>`_ in its subfolder.
+See the `repo_checks README <src/edx_repo_tools/repo_checks/README.rst>`_ in its subfolder.
 
 Older Tools
 ===========

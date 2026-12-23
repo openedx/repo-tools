@@ -28,7 +28,7 @@ uv run pytest
 uv run pytest tests/test_repo_checks.py
 
 # Run linting
-uv run pylint *.py edx_repo_tools tests
+uv run pylint *.py src/edx_repo_tools tests
 
 # Run any installed tool
 uv run repo_checks --help
@@ -192,7 +192,7 @@ uv sync --all-extras --dev
 uv run pytest
 
 # 5. Run linting
-uv run pylint edx_repo_tools
+uv run pylint src/edx_repo_tools
 ```
 
 ### Syncing Constraints (Weekly/As Needed)

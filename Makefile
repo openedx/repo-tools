@@ -31,4 +31,4 @@ upgrade: sync-constraints	## update the uv.lock file with the latest packages (s
 	uv lock --upgrade
 
 lint:				## run pylint
-	uv run pylint *.py edx_repo_tools tests
+	uv run pylint *.py src/edx_repo_tools tests

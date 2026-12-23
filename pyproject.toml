@@ -126,7 +126,7 @@ include-package-data = true
 version = {attr = "edx_repo_tools.__version__"}
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["edx_repo_tools*"]
 
 [tool.setuptools.package-data]
