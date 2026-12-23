@@ -5,7 +5,7 @@ import os
 from unittest import TestCase
 from unittest.mock import MagicMock, Mock, mock_open, patch
 
-from github import GithubException
+from github import GithubException, GithubObject
 
 from edx_repo_tools.pull_request_creator import GitHubHelper, PullRequestCreator
 
@@ -71,6 +71,30 @@ class HelpersTestCase(TestCase):
         assert not incorrect_pr_three.edit.called
         assert correct_pr_one.edit.called
         assert correct_pr_two.edit.called
+
+    def test_verify_reviewers_tagged_ignores_username_case(self):
+        """
+        GitHub usernames are case-insensitive, so the case of a requested
+        reviewer doesn't have to match the login that GitHub reports.
+        """
+        pull_request = Mock()
+        pull_request.get_review_requests.return_value = ([Mock(login="FakeUser")], [])
+
+        GitHubHelper().verify_reviewers_tagged(
+            pull_request, ["fakeuser"], GithubObject.NotSet
+        )
+
+    def test_verify_reviewers_tagged_missing_user(self):
+        """
+        A requested reviewer who wasn't tagged is still an error.
+        """
+        pull_request = Mock()
+        pull_request.get_review_requests.return_value = ([Mock(login="FakeUser")], [])
+
+        with self.assertRaisesRegex(Exception, "requested reviewers were not tagged"):
+            GitHubHelper().verify_reviewers_tagged(
+                pull_request, ["fakeuser", "someone-else"], GithubObject.NotSet
+            )
 
     def test_get_updated_files_list_no_change(self):
         git_instance = Mock()
