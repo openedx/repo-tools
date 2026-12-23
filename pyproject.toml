@@ -137,14 +137,24 @@ include = ["edx_repo_tools*"]
 "*" = ["*.html", "*.png", "*.gif", "*.js", "*.css", "*.jpg", "*.jpeg", "*.svg", "*.sh"]
 
 [dependency-groups]
-dev = [
-    # `edx_lint write_uv_constraints`, used by `make upgrade`, was added in 6.2.0.
-    "edx-lint>=6.2",
+test = [
     # ghapi's HTTP client; tests/test_audit_users.py mocks it directly.
     "httpx2",
     "pytest",
     "pytest-mock",
     "responses",
+]
+quality = [
+    {include-group = "test"},
+    # `edx_lint write_uv_constraints`, used by `make upgrade`, was added in 6.2.0.
+    "edx-lint>=6.2",
+]
+build = ["build", "twine"]
+ci = ["tox", "tox-uv>=1"]
+dev = [
+    {include-group = "quality"},
+    {include-group = "build"},
+    {include-group = "ci"},
 ]
 
 [tool.edx_lint]

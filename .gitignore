@@ -24,3 +24,5 @@ htmlcov
 .idea/
 
 build/
+dist/
+.tox/

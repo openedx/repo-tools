@@ -50,6 +50,9 @@ To work on these tools:
 
     make test
 
+   ``make test`` and ``make lint`` run tox, which ``make sync`` installs into
+   ``.venv``.  Activate it first with ``source .venv/bin/activate``.
+
 4. Older tools were Python files run from the root of the repo.  Now we are
    being more disciplined and putting code into importable modules with entry
    points in pyproject.toml.

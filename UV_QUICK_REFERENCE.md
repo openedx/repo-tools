@@ -93,9 +93,9 @@ dependencies = [
 Edit `pyproject.toml`:
 ```toml
 [dependency-groups]
-dev = [
+test = [
     "pytest",
-    "new-dev-tool",  # Add here
+    "new-test-tool",  # Add here
 ]
 ```
 
