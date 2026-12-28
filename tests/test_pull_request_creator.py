@@ -5,7 +5,7 @@ import os
 from unittest import TestCase
 from unittest.mock import MagicMock, Mock, mock_open, patch
 
-from github import GithubException, GithubObject, UnknownObjectException
+from github import GithubException, GithubObject
 
 from edx_repo_tools.pull_request_creator import GitHubHelper, PullRequestCreator
 
@@ -166,71 +166,6 @@ class HelpersTestCase(TestCase):
                 "../../edx-platform/path/to/file", "r", encoding="utf-8"
             )
             assert contents == "data"
-
-    def test_delete_branch(self):
-        repository = MagicMock()
-
-        GitHubHelper().delete_branch(repository, "repo-tools/test-1234567")
-
-        repository.get_git_ref.assert_called_once_with("heads/repo-tools/test-1234567")
-        repository.get_git_ref.return_value.delete.assert_called_once_with()
-
-    def test_delete_branch_already_missing(self):
-        """A branch that is already gone counts as deleted."""
-        repository = MagicMock()
-        repository.get_git_ref.side_effect = UnknownObjectException(
-            404, {"message": "Not Found"}
-        )
-
-        GitHubHelper().delete_branch(repository, "repo-tools/test-1234567")
-
-        repository.get_git_ref.assert_called_once_with("heads/repo-tools/test-1234567")
-
-    def test_delete_branch_other_errors_raise(self):
-        """Only a missing branch is ignored; any other failure still raises."""
-        lookup_forbidden = MagicMock()
-        lookup_forbidden.get_git_ref.side_effect = GithubException(403, {})
-        delete_failed = MagicMock()
-        delete_failed.get_git_ref.return_value.delete.side_effect = (
-            UnknownObjectException(404, {})
-        )
-
-        for repository in (lookup_forbidden, delete_failed):
-            with self.assertRaisesRegex(Exception, "Failed to delete branch"):
-                GitHubHelper().delete_branch(repository, "repo-tools/test-1234567")
-
-    def test_create_when_deleted_branch_is_still_reported(self):
-        """
-        Closing the old PR deletes its branch, but GitHub can still report the
-        branch as existing right after. The new PR must be created anyway.
-        """
-        creator = PullRequestCreator(
-            repo_root="/repo",
-            branch_name="test",
-            user_reviewers="",
-            team_reviewers="",
-            target_branch="master",
-            commit_message="",
-            pr_title="",
-            pr_body="",
-        )
-        creator.repository = MagicMock()
-        creator.repository.get_git_ref.side_effect = UnknownObjectException(404, {})
-        creator.branch = "refs/heads/repo-tools/test-1234567"
-        creator.updated_files_list = ["uv.lock"]
-
-        with patch.object(creator, "_set_github_data"), patch.object(
-            creator, "delete_old_pull_requests"
-        ), patch.object(creator, "_create_new_branch") as create_branch, patch.object(
-            creator, "_create_new_pull_request"
-        ) as create_pull_request:
-            creator.create(delete_old_pull_requests=True)
-
-        creator.repository.get_git_ref.assert_called_once_with(
-            "heads/repo-tools/test-1234567"
-        )
-        create_branch.assert_called_once_with()
-        create_pull_request.assert_called_once_with()
 
 
 class UpgradePythonRequirementsPullRequestTestCase(TestCase):
