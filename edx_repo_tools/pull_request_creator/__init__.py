@@ -21,6 +21,7 @@ from github import (
     GithubObject,
     InputGitAuthor,
     InputGitTreeElement,
+    UnknownObjectException,
 )
 from packaging.version import Version
 
@@ -729,12 +730,17 @@ class GitHubHelper:  # pylint: disable=missing-class-docstring
 
     def delete_branch(self, repository, branch_name):
         """
-        Delete a branch from a repository.
+        Delete a branch from a repository. A branch that is already gone counts as deleted.
         """
         logger.info("Deleting Branch: %s", branch_name)
         try:
             ref = "heads/{}".format(branch_name)
-            branch_object = repository.get_git_ref(ref)
+            try:
+                branch_object = repository.get_git_ref(ref)
+            except UnknownObjectException:
+                # GitHub can still report a branch as existing just after it was deleted.
+                logger.info("Branch is already deleted: %s", branch_name)
+                return
             branch_object.delete()
         except Exception as error:
             raise Exception("Failed to delete branch") from error
